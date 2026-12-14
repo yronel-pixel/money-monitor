@@ -1,0 +1,29 @@
+name: money-monitor
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check money assets
+        run: |
+          set -u
+          urls="https://www.012133.xyz/ https://ideaflow.top/ https://lab.ideaflow.top/products/app-launchpad https://make.fun/"
+          fail=0
+          {
+            echo "## Money asset status ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
+            echo ""
+            echo "| Asset | Status |"
+            echo "|---|---|"
+          } >> "$GITHUB_STEP_SUMMARY"
+          for u in $urls; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" -L --max-time 20 "$u" || echo 000)
+            echo "| $u | $code |" >> "$GITHUB_STEP_SUMMARY"
+            [ "$code" = "200" ] || fail=1
+          done
+          if [ $fail -ne 0 ]; then
+            echo "::warning::One or more money assets are down"
+            exit 1
+          fi
