@@ -7,13 +7,13 @@ jobs:
   monitor:
     runs-on: ubuntu-latest
     steps:
-      - name: Check money assets
+      - name: Check revenue products & money assets
         run: |
           set -u
-          urls="https://www.012133.xyz/ https://ideaflow.top/ https://lab.ideaflow.top/products/app-launchpad https://make.fun/"
+          urls="https://yohannes-ronel.web.app/ https://agence-web-booster.web.app/ https://ideaflow.top/ https://lab.ideaflow.top/products/app-launchpad https://make.fun/ https://www.012133.xyz/"
           fail=0
           {
-            echo "## Money asset status ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
+            echo "## Revenue & money-asset status ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
             echo ""
             echo "| Asset | Status |"
             echo "|---|---|"
