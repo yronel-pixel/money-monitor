@@ -10,7 +10,8 @@ jobs:
       - name: Check revenue products & money assets
         run: |
           set -u
-          urls="https://yohannes-ronel.web.app/ https://agence-web-booster.web.app/ https://ideaflow.top/ https://lab.ideaflow.top/products/app-launchpad https://make.fun/ https://www.012133.xyz/"
+          # www.012133.xyz retire le 15/12/2026 : GitHub Pages "Site not found" (404), actif obsolete.
+          urls="https://yohannes-ronel.web.app/ https://agence-web-booster.web.app/ https://ideaflow.top/ https://lab.ideaflow.top/products/app-launchpad https://make.fun/"
           fail=0
           {
             echo "## Revenue & money-asset status ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
